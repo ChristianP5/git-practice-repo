@@ -1,0 +1,10 @@
+name: Context Practice
+on: workflow_dispatch
+jobs:
+  get-github-context:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Get GitHub Context
+      run: |
+        echo "GitHub Context:"
+        echo "${{ toJson(github) }}"
