@@ -1,8 +1,8 @@
 name: Context Practice
 on:
-  push:
-    branches:
-    - 'github-actions-branch'
+  # push:
+  #   branches:
+  #   - 'github-actions-branch'
   workflow_dispatch:
 jobs:
   get-github-context:
