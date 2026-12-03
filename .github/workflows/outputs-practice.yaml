@@ -1,0 +1,23 @@
+name: Outputs Practice
+on:
+  push:
+    branches:
+    - 'github-actions-branch'
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      current-date: ${{ steps.get-date.outputs.the-date }}
+    steps:
+    - name: Create Date Output
+      id: get-date
+      run: |
+        echo the-date=$(date) >> $GITHUB_OUTPUT
+  show:
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+    - name: Show Date Output
+      run: |
+        echo "The date from the previous job is: ${{ needs.build.outputs.current-date }}"
