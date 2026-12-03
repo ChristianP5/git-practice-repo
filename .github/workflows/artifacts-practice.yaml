@@ -1,0 +1,36 @@
+name: Artifacts Practice
+on:
+  push:
+    branches:
+    - 'github-actions-branch'
+  workflow_dispatch:
+jobs:
+  create-artifact:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Create Artifact
+      runs: |
+        mkdir -p artifact1
+        mkdir -p artifact2
+        echo "This is artifact 1" > artifact1/file1.txt
+        echo "This is artifact 2" > artifact2/file2.txt
+    - name: Upload Artifact 1
+      uses: actions/upload-artifact@v3
+      with:
+        name: my-artifacts
+        path: |
+          artifact1
+          artifact2
+
+  use-artifact:
+    runs-on: ubuntu-latest
+    needs: create-artifact
+    steps:
+    - name: Download Artifact
+      uses: actions/download-artifact@v3
+      with:
+        name: my-artifacts
+    - name: List Content
+      run: |
+        echo "Listing downloaded artifacts:"
+        ls -R
