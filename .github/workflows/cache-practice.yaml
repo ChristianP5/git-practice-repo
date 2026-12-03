@@ -23,7 +23,7 @@ jobs:
           cache2
     - name: Simulate Downloading Files
       run: |
-        if [ $(cat cache1/file3.txt) == "This is cache 3" ]; then
+        if [ -f cache1/file3.txt ] && [ "$(cat cache1/file3.txt)" = "This is cache 3" ]; then
           echo "File exists in cache"
         else
           echo "File does not exist in cache"
@@ -49,7 +49,7 @@ jobs:
           cache2
     - name: Simulate Downloading Files
       run: |
-        if [ $(cat cache1/file3.txt) == "This is cache 3" ]; then
+        if [ -f cache1/file3.txt ] && [ "$(cat cache1/file3.txt)" = "This is cache 3" ]; then
           echo "File exists in cache"
         else
           echo "File does not exist in cache"
