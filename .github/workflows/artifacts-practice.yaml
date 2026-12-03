@@ -36,7 +36,8 @@ jobs:
         ls -R
     - name: List File Contents
       run: |
-        for file in $(ls)
+        directories=$(ls -l | grep '^d' | awk '{print $9}')
+        for file in ${directories};
         do
           echo "Contents of $file:"
           cat "$file"
