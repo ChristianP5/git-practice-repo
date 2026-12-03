@@ -15,7 +15,7 @@ jobs:
         echo "This is artifact 1" > artifact1/file1.txt
         echo "This is artifact 2" > artifact2/file2.txt
     - name: Upload Artifact 1
-      uses: actions/upload-artifact@v3
+      uses: actions/upload-artifact@v7
       with:
         name: my-artifacts
         path: |
@@ -27,7 +27,7 @@ jobs:
     needs: create-artifact
     steps:
     - name: Download Artifact
-      uses: actions/download-artifact@v3
+      uses: actions/download-artifact@v7
       with:
         name: my-artifacts
     - name: List Content
