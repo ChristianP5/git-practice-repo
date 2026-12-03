@@ -17,7 +17,7 @@ jobs:
     - name: Cache Generated Files
       uses: actions/cache@v3
       with:
-        key: my-cache-key-${{  hashFiles('**.txt') }}
+        key: my-cache-key-${{ hashFiles('cache1/file1.txt') }}
         path: |
           cache1
           cache2
@@ -43,7 +43,7 @@ jobs:
     - name: Cache Generated Files
       uses: actions/cache@v3
       with:
-        key: my-cache-key-${{  hashFiles('**.txt') }}
+        key: my-cache-key-${{ hashFiles('cache1/file1.txt') }}
         path: |
           cache1
           cache2
