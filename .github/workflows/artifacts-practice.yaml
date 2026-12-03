@@ -34,3 +34,10 @@ jobs:
       run: |
         echo "Listing downloaded artifacts:"
         ls -R
+    - name: List File Contents
+      run: |
+        for file in $(ls)
+        do
+          echo "Contents of $file:"
+          cat "$file"
+        done
