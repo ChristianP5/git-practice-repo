@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - name: Create Artifact
-      runs: |
+      run: |
         mkdir -p artifact1
         mkdir -p artifact2
         echo "This is artifact 1" > artifact1/file1.txt
