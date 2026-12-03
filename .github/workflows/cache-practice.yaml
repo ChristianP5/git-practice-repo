@@ -47,6 +47,11 @@ jobs:
         path: |
           cache1
           cache2
+    - name: List Cached Files
+      run: |
+        echo "Listing cached files:"
+        ls -R cache1
+        ls -R cache2
     - name: Simulate Downloading Files
       run: |
         if [ -f cache1/file3.txt ] && [ "$(cat cache1/file3.txt)" = "This is cache 3" ]; then
