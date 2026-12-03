@@ -14,10 +14,11 @@ jobs:
         mkdir -p cache2
         echo "This is cache 1" > cache1/file1.txt
         echo "This is cache 2" > cache2/file2.txt
+        echo "v1.0.0" > cache1/version.txt
     - name: Cache Generated Files
       uses: actions/cache@v3
       with:
-        key: my-cache-key-${{ hashFiles('cache1/file1.txt') }}
+        key: my-cache-key-${{ hashFiles('cache1/version.txt') }}
         path: |
           cache1
           cache2
@@ -33,6 +34,7 @@ jobs:
 
   use-cache:
     runs-on: ubuntu-latest
+    needs: build-cache
     steps:
     - name: Generate Files
       run: |
@@ -40,10 +42,11 @@ jobs:
         mkdir -p cache2
         echo "This is cache 1" > cache1/file1.txt
         echo "This is cache 2" > cache2/file2.txt
+        echo "v1.0.0" > cache1/version.txt
     - name: Cache Generated Files
       uses: actions/cache@v3
       with:
-        key: my-cache-key-${{ hashFiles('cache1/file1.txt') }}
+        key: my-cache-key-${{ hashFiles('cache1/version.txt') }}
         path: |
           cache1
           cache2
