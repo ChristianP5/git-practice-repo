@@ -21,3 +21,4 @@ jobs:
     - name: Show Date Output
       run: |
         echo "The date from the previous job is: ${{ needs.build.outputs.current-date }}"
+        echo "While the date now is: $(date)"
